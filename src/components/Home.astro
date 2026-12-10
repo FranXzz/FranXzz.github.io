@@ -149,7 +149,6 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
               <span>1 / 1</span>
             </figcaption>
           </figure>
-          <span class="badge" aria-hidden="true">{t('hero.available')}</span>
         </div>
       </div>
       <span class="hero-stripes" aria-hidden="true"></span>
@@ -759,28 +758,6 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
     line-height: 1;
     color: var(--ink-soft);
   }
-  .badge {
-    position: absolute;
-    right: -26px;
-    bottom: -30px;
-    display: grid;
-    place-items: center;
-    width: 112px;
-    aspect-ratio: 1;
-    padding: 0.8rem;
-    border-radius: 50%;
-    border: var(--border);
-    background: var(--ink);
-    color: var(--paper);
-    box-shadow: 3px 3px 0 var(--orange);
-    font-family: var(--font-display);
-    font-variation-settings: 'SOFT' 100;
-    font-weight: 700;
-    font-size: 0.95rem;
-    line-height: 1.15;
-    text-align: center;
-    rotate: -10deg;
-  }
   .hero-stripes {
     position: absolute;
     left: 0;
@@ -806,17 +783,7 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
       width: min(72vw, 280px);
       margin: 0 0 1.5rem 0.25rem;
     }
-    .badge {
-      right: -18px;
-      bottom: -22px;
-    }
-    .badge {
-      width: 84px;
-      font-size: 0.75rem;
-      padding: 0.5rem;
-    }
-  }
-
+  
   /* ---------- Cinta ---------- */
   .marquee {
     display: flex;
