@@ -222,8 +222,8 @@ const list = games.map((g) => {
       f.addEventListener('load', () => window.setTimeout(() => (loading.hidden = true), 600));
       stage.append(f);
       body.append(stage);
-      fit();
       win.hidden = false;
+      fit();
       f.focus();
     };
 
