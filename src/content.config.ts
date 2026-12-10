@@ -2,8 +2,8 @@ import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-/** Texto traducido: un valor por idioma. */
-const localized = z.object({ es: z.string().min(1), en: z.string().min(1) });
+/** Texto traducido: español e inglés obligatorios; portugués opcional (si falta, se muestra en español). */
+const localized = z.object({ es: z.string().min(1), en: z.string().min(1), pt: z.string().min(1).optional() });
 
 /**
  * Proyectos del portfolio. Se leen de src/data/projects.json.

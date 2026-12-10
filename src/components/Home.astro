@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import ProjectCard from './ProjectCard.astro';
 import projectsOrder from '../data/projects.json';
-import { homePath, useTranslations, type Lang } from '../i18n/ui';
+import { homePath, languages, useTranslations, type Lang } from '../i18n/ui';
 import { courses, education, experience, formatMonth, profile, skills, spokenLanguages } from '../data/profile';
 
 interface Props {
@@ -13,7 +13,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const otherLang: Lang = lang === 'es' ? 'en' : 'es';
 
 // El orden de src/data/projects.json es el orden en pantalla.
 const order = projectsOrder.map((p) => p.id);
@@ -81,10 +80,31 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
         </ul>
       </nav>
       <div class="header-actions">
-        <a class="lang-switch" href={homePath[otherLang]} hreflang={otherLang} lang={otherLang}>
-          <span aria-hidden="true">{otherLang.toUpperCase()}</span>
-          <span class="visually-hidden">{t('lang.switchLabel')}</span>
-        </a>
+        <details class="lang-menu" data-lang-menu>
+          <summary>
+            <span aria-hidden="true">{lang.toUpperCase()}</span>
+            <span class="visually-hidden">{t('lang.menu')} ({languages[lang]})</span>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <rect x="1" y="3" width="2" height="2"></rect>
+              <rect x="3" y="5" width="2" height="2"></rect>
+              <rect x="5" y="7" width="2" height="2"></rect>
+              <rect x="7" y="5" width="2" height="2"></rect>
+              <rect x="9" y="3" width="2" height="2"></rect>
+            </svg>
+          </summary>
+          <ul class="lang-list">
+            {
+              (Object.keys(languages) as Lang[]).map((l) => (
+                <li>
+                  <a href={homePath[l]} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>
+                    <span class="lang-code" aria-hidden="true">{l.toUpperCase()}</span>
+                    {languages[l]}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
         <a class="btn btn-dark btn-sm" href="#contacto">{t('nav.contact')}</a>
       </div>
     </div>
@@ -424,7 +444,21 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
     document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
   }
 
-  // 2. Copiar el email al portapapeles con aviso.
+  // 2. Desplegable de idioma: se cierra al hacer clic fuera o con Escape.
+  const langMenu = document.querySelector<HTMLDetailsElement>('[data-lang-menu]');
+  if (langMenu) {
+    document.addEventListener('click', (e) => {
+      if (langMenu.open && !langMenu.contains(e.target as Node)) langMenu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && langMenu.open) {
+        langMenu.open = false;
+        langMenu.querySelector('summary')?.focus();
+      }
+    });
+  }
+
+  // 3. Copiar el email al portapapeles con aviso.
   const toast = document.querySelector<HTMLElement>('[data-toast]');
   const i18n = document.querySelector<HTMLElement>('[data-i18n]');
   let timer: number | undefined;
@@ -528,22 +562,95 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
     align-items: center;
     gap: 0.6rem;
   }
-  .lang-switch {
-    display: inline-grid;
-    place-items: center;
-    min-width: 46px;
+  .lang-menu {
+    position: relative;
+  }
+  .lang-menu summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     height: 38px;
-    padding-inline: 0.6rem;
+    padding-inline: 0.7rem 0.6rem;
     border-radius: 999px;
     border: var(--border);
     color: var(--ink);
     font-family: var(--font-retro);
     font-size: 1.35rem;
     line-height: 1;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background-color 0.2s;
+  }
+  .lang-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .lang-menu summary:hover,
+  .lang-menu[open] summary {
+    background: var(--mustard);
+  }
+  .chevron {
+    fill: currentColor;
+    transition: transform 0.2s;
+  }
+  .lang-menu[open] .chevron {
+    transform: rotate(180deg);
+  }
+  .lang-list {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 60;
+    min-width: 190px;
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 5px 5px 0 var(--ink);
+    transform-origin: top right;
+    animation: menu-pop 0.18s steps(3) both;
+  }
+  .lang-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    color: var(--ink);
+    font-weight: 600;
     text-decoration: none;
   }
-  .lang-switch:hover {
+  .lang-list a:hover,
+  .lang-list a:focus-visible {
+    background: var(--paper-2);
+  }
+  .lang-list a[aria-current] {
     background: var(--mustard);
+  }
+  .lang-code {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.2rem;
+    padding: 0.1rem 0.3rem;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper);
+    font-family: var(--font-retro);
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+  @keyframes menu-pop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
   @media (max-width: 880px) {
     nav {

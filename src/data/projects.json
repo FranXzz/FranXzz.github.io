@@ -8,12 +8,14 @@
     "year": 2026,
     "description": {
       "es": "Plataformas de acción ambientado a bordo de un tren maldito a medianoche y en minas abandonadas de la frontera. Eres un pistolero solitario cuyo viaje se convierte en una lucha por sobrevivir cuando los pasajeros empiezan a pudrirse: dispara, esquiva y abre paso vagón a vagón hasta los túneles oscuros.",
-      "en": "An action platformer set aboard a cursed midnight train and through forgotten frontier mines. You play a lone gunslinger whose ride turns into a fight for survival when the passengers start to rot: shoot, dodge and push through carriage after carriage into the dark tunnels below."
+      "en": "An action platformer set aboard a cursed midnight train and through forgotten frontier mines. You play a lone gunslinger whose ride turns into a fight for survival when the passengers start to rot: shoot, dodge and push through carriage after carriage into the dark tunnels below.",
+      "pt": "Plataforma de ação ambientado a bordo de um trem amaldiçoado à meia-noite e em minas abandonadas da fronteira. Você é um pistoleiro solitário cuja viagem se torna uma luta pela sobrevivência quando os passageiros começam a apodrecer: atire, desvie e avance vagão por vagão até os túneis escuros."
     },
     "image": "https://img.itch.zone/aW1nLzMzNDg4MDgzLnBuZw==/original/ZU%2Bgcx.png",
     "imageAlt": {
       "es": "Portada de Rotten Rails: un vaquero pixel art frente a un tren",
-      "en": "Rotten Rails cover art: a pixel-art cowboy in front of a train"
+      "en": "Rotten Rails cover art: a pixel-art cowboy in front of a train",
+      "pt": "Capa de Rotten Rails: um caubói em pixel art diante de um trem"
     },
     "tech": [
       "Unity",
@@ -34,12 +36,14 @@
     "featured": true,
     "description": {
       "es": "Un endless runner en el que juegas como un soldado que huye de un helicóptero militar implacable. Recorre terrenos traicioneros, esquiva obstáculos mortales y lucha por sobrevivir en una carrera por la libertad a través de un mundo devastado por la guerra.",
-      "en": "An endless runner where you play as a soldier fleeing a relentless military helicopter. Navigate treacherous terrain, dodge deadly obstacles and fight to survive in a race for freedom through a war-torn world."
+      "en": "An endless runner where you play as a soldier fleeing a relentless military helicopter. Navigate treacherous terrain, dodge deadly obstacles and fight to survive in a race for freedom through a war-torn world.",
+      "pt": "Um endless runner em que você joga como um soldado fugindo de um helicóptero militar implacável. Percorra terrenos traiçoeiros, desvie de obstáculos mortais e lute para sobreviver em uma corrida pela liberdade através de um mundo devastado pela guerra."
     },
     "image": "https://i.ibb.co/TBzg8syF/Desertion.webp",
     "imageAlt": {
       "es": "Captura de Desertion: Escape from Duty",
-      "en": "Screenshot of Desertion: Escape from Duty"
+      "en": "Screenshot of Desertion: Escape from Duty",
+      "pt": "Captura de tela de Desertion: Escape from Duty"
     },
     "tech": [
       "Unity",
@@ -58,12 +62,14 @@
     "featured": true,
     "description": {
       "es": "Aplicación de gestión de gimnasios que simplifica la administración de datos de clientes, finanzas y comunicación personalizada. Incluye registro de administradores, un panel de control con la información relevante y una interfaz cuidada y fácil de usar.",
-      "en": "A gym management application that simplifies handling client data, finances and personalised communication. It includes administrator sign-up, a dashboard with the key information and a polished, easy-to-use interface."
+      "en": "A gym management application that simplifies handling client data, finances and personalised communication. It includes administrator sign-up, a dashboard with the key information and a polished, easy-to-use interface.",
+      "pt": "Aplicação de gestão de academias que simplifica a administração de dados de clientes, finanças e comunicação personalizada. Inclui cadastro de administradores, um painel com as informações relevantes e uma interface cuidada e fácil de usar."
     },
     "image": "https://i.ibb.co/j9ZQrtZ3/407573433-2a57c753-1622-4c15-a61b-bc8bac77c968.webp",
     "imageAlt": {
       "es": "Panel de control de GymWizz",
-      "en": "GymWizz dashboard"
+      "en": "GymWizz dashboard",
+      "pt": "Painel de controle do GymWizz"
     },
     "tech": [
       "Java",

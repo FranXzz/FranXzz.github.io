@@ -1,4 +1,5 @@
-export const languages = { es: 'Español', en: 'English' } as const;
+/** Idiomas del sitio. Para añadir uno: agrégalo aquí, en `locales`, en `homePath` y en `ui`, y crea src/pages/<código>/index.astro. */
+export const languages = { es: 'Español', en: 'English', pt: 'Português' } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'es';
 
@@ -14,8 +15,7 @@ export const ui = {
     'nav.experience': 'Experiencia',
     'nav.skills': 'Habilidades',
     'nav.contact': 'Contacto',
-    'lang.switch': 'English',
-    'lang.switchLabel': 'Read this page in English',
+    'lang.menu': 'Cambiar idioma',
     'hero.greeting': 'Hola, soy',
     'hero.role': 'Desarrollador de software',
     'hero.tagline':
@@ -85,8 +85,7 @@ export const ui = {
     'nav.experience': 'Experience',
     'nav.skills': 'Skills',
     'nav.contact': 'Contact',
-    'lang.switch': 'Español',
-    'lang.switchLabel': 'Leer esta página en español',
+    'lang.menu': 'Change language',
     'hero.greeting': "Hi, I'm",
     'hero.role': 'Software Developer',
     'hero.tagline':
@@ -145,6 +144,76 @@ export const ui = {
     'footer.rights': 'All rights reserved.',
     'footer.source': 'Source code',
   },
+  pt: {
+    'meta.title': 'Franco Milazzo · Desenvolvedor de software',
+    'meta.description':
+      'Portfólio de Franco Milazzo, desenvolvedor de software júnior na Cantábria (Espanha): Java, Python, FastAPI, bancos de dados SQL e jogos com Unity.',
+    'skip': 'Pular para o conteúdo',
+    'nav.label': 'Navegação principal',
+    'nav.about': 'Sobre mim',
+    'nav.projects': 'Projetos',
+    'nav.experience': 'Experiência',
+    'nav.skills': 'Habilidades',
+    'nav.contact': 'Contato',
+    'lang.menu': 'Mudar idioma',
+    'hero.greeting': 'Olá, eu sou',
+    'hero.role': 'Desenvolvedor de software',
+    'hero.tagline':
+      'Desenvolvo aplicações, APIs e jogos com Java, Python e Unity, com foco na experiência do usuário. Técnico Superior em Desenvolvimento de Aplicações Multiplataforma, aberto a novas oportunidades.',
+    'hero.location': 'Cantábria, Espanha',
+    'hero.available': 'Disponível para trabalhar',
+    'hero.ctaProjects': 'Ver projetos',
+    'hero.ctaContact': 'Entrar em contato',
+    'hero.roles': ['Backend com Python e FastAPI', 'Aplicações com Java e SQL', 'Jogos com Unity e C#'],
+    'hero.rolesLabel': 'Desenvolvimento backend com Python e FastAPI, aplicações com Java e SQL, e jogos com Unity e C#.',
+    'cv.download': 'Baixar CV',
+    'cv.downloadLabel': 'Baixar CV em PDF (em espanhol)',
+    'contact.copy': 'Copiar e-mail',
+    'contact.copied': 'E-mail copiado para a área de transferência',
+    'contact.copyFail': 'Não foi possível copiar. Meu e-mail é',
+    'about.facts': 'Dados rápidos',
+    'about.fact.location': 'Localização',
+    'about.fact.education': 'Formação',
+    'about.fact.educationValue': 'Técnico Superior em DAM',
+    'about.fact.now': 'Agora',
+    'about.fact.nowValue': 'Curso de Desenvolvimento e Indústria de Videogames · PlayStation Talents',
+    'about.fact.languages': 'Idiomas',
+    'about.fact.languagesValue': 'Espanhol, inglês (B2) e português',
+    'stack.label': 'Tecnologias com as quais trabalho',
+    'about.title': 'Sobre mim',
+    'about.body': [
+      'Sou Franco Milazzo, desenvolvedor de software na Cantábria, Espanha. Sou especializado em desenvolvimento de aplicações, design de jogos e gestão de bancos de dados, sempre com um forte foco em UI/UX.',
+      'Gosto de criar aplicações interativas e experiências de jogo imersivas, combinando criatividade e técnica para fazer produtos fluidos e agradáveis de usar.',
+    ],
+    'projects.title': 'Projetos',
+    'projects.intro': 'Uma seleção do que já construí: jogos, aplicações desktop e mais.',
+    'projects.tech': 'Tecnologias',
+    'projects.code': 'Código',
+    'projects.demo': 'Jogar',
+    'projects.demoApp': 'Demo',
+    'projects.video': 'Vídeo',
+    'projects.website': 'Site',
+    'projects.inProgress': 'Em desenvolvimento',
+    'projects.type.game': 'Jogo',
+    'projects.type.app': 'Aplicação',
+    'projects.type.web': 'Web',
+    'projects.type.tool': 'Ferramenta',
+    'projects.newTab': '(abre em uma nova aba)',
+    'experience.title': 'Experiência',
+    'education.title': 'Formação',
+    'education.courses': 'Cursos',
+    'education.current': 'Em andamento',
+    'skills.title': 'Habilidades e tecnologias',
+    'skills.languages': 'Idiomas',
+    'projects.other': 'Outros projetos',
+    'contact.cv': 'Baixar CV',
+    'contact.title': 'Vamos conversar?',
+    'contact.body':
+      'Tem uma vaga ou um projeto em mente? Copie meu e-mail ou me escreva no LinkedIn e eu respondo o quanto antes.',
+    'contact.email': 'Me mande um e-mail',
+    'footer.rights': 'Todos os direitos reservados.',
+    'footer.source': 'Código-fonte',
+  },
 } as const;
 
 export type UIKey = keyof (typeof ui)['es'];
@@ -156,4 +225,16 @@ export function useTranslations(lang: Lang) {
 }
 
 /** Ruta de la home en cada idioma. */
-export const homePath: Record<Lang, string> = { es: '/', en: '/en/' };
+export const homePath: Record<Lang, string> = { es: '/', en: '/en/', pt: '/pt/' };
+
+/** Códigos regionales de cada idioma (fechas, Open Graph y sitemap). */
+export const locales: Record<Lang, { bcp47: string; og: string }> = {
+  es: { bcp47: 'es-ES', og: 'es_ES' },
+  en: { bcp47: 'en-GB', og: 'en_GB' },
+  pt: { bcp47: 'pt-BR', og: 'pt_BR' },
+};
+
+/** Elige el texto en el idioma pedido; si falta (p. ej. un proyecto sin `pt`), usa el español. */
+export function pick(text: Partial<Record<Lang, string>> & { es: string }, lang: Lang): string {
+  return text[lang] ?? text.es;
+}
