@@ -133,13 +133,22 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
         </div>
 
         <div class="hero-visual" data-reveal style="--d: 2">
-          <span class="sun" aria-hidden="true"></span>
-          <div class="avatar">
-            <img src={profile.avatar} alt={profile.name} width="460" height="460" fetchpriority="high" decoding="async" />
-          </div>
-          <span class="sticker sticker-1" aria-hidden="true">Unity</span>
-          <span class="sticker sticker-2" aria-hidden="true">Python</span>
-          <span class="sticker sticker-3" aria-hidden="true">Java</span>
+          <figure class="window">
+            <div class="window-bar" aria-hidden="true">
+              <span class="window-close"></span>
+              <span class="window-title">franco.bmp</span>
+            </div>
+            <div class="window-body">
+              <img src={profile.avatar} alt={profile.name} width="460" height="460" fetchpriority="high" decoding="async" />
+              <svg class="pointer" viewBox="0 0 12 19" aria-hidden="true" shape-rendering="crispEdges">
+                <path d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H7v1h1v2h1v2H8v1H6v-1H5v-2H4v-2H3v1H2v1H1v1H0z" fill="#241c15"/>
+                <path d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v1h1v2h1v2H6v-2H5v-2H4v-1H3v1H2v1H1z" fill="#f4ead5"/>
+              </svg>
+            </div>
+            <figcaption class="window-status" aria-hidden="true">
+              <span>1 / 1</span>
+            </figcaption>
+          </figure>
           <span class="badge" aria-hidden="true">{t('hero.available')}</span>
         </div>
       </div>
@@ -654,93 +663,106 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
     font-weight: 600;
   }
 
-  /* Sol a rayas de los 80 + foto circular */
+  /* Foto dentro de una ventana de ordenador de los 80 */
   .hero-visual {
     position: relative;
     justify-self: center;
-    width: min(100%, 420px);
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
+    width: min(100%, 400px);
+    rotate: 2deg;
   }
-  .sun {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: var(--border);
-    background:
-      repeating-linear-gradient(180deg, transparent 0 24px, var(--paper) 24px 32px),
-      linear-gradient(180deg, var(--mustard) 0%, var(--orange) 55%, var(--red) 100%);
-    background-size:
-      100% 64px,
-      100% 100%;
-    animation: sunrise 3s linear infinite;
-  }
-  @keyframes sunrise {
-    to {
-      background-position:
-        0 -64px,
-        0 0;
-    }
-  }
-  .avatar {
-    position: relative;
-    width: 64%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 4px solid var(--ink);
-    box-shadow: 8px 8px 0 var(--ink);
-    overflow: hidden;
-    background: var(--paper-2);
-  }
-  .avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: sepia(0.15) saturate(1.05);
-  }
-  .sticker {
-    position: absolute;
-    padding: 0.3rem 0.75rem 0.2rem;
-    border: var(--border);
-    border-radius: 8px;
+  .window {
+    margin: 0;
+    border: 3px solid var(--ink);
+    border-radius: 10px;
     background: var(--paper);
-    box-shadow: 3px 3px 0 var(--ink);
+    box-shadow:
+      10px 10px 0 var(--orange),
+      10px 10px 0 3px var(--ink);
+    overflow: hidden;
+    transition: rotate 0.3s;
+  }
+  .hero-visual:hover .window {
+    rotate: -2deg;
+  }
+  .window-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    border-bottom: 3px solid var(--ink);
+    background: repeating-linear-gradient(180deg, var(--ink) 0 2px, transparent 2px 5px) center / calc(100% - 24px) 17px
+      no-repeat;
+  }
+  .window-close {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+  .window-title {
+    padding: 0 0.7rem;
+    background: var(--paper);
     font-family: var(--font-retro);
     font-size: 1.4rem;
     line-height: 1;
-    color: var(--ink);
-    animation: bob 4.5s ease-in-out infinite;
   }
-  .sticker-1 {
-    top: 4%;
-    left: 0;
-    rotate: -8deg;
-    background: var(--mustard);
+  .window-body {
+    position: relative;
+    padding: 14px;
+    background:
+      radial-gradient(var(--paper-3) 1px, transparent 1.2px) 0 0 / 6px 6px,
+      var(--paper-2);
   }
-  .sticker-2 {
-    top: 26%;
-    right: -6%;
-    rotate: 6deg;
-    animation-delay: -1.5s;
+  .window-body img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 3px solid var(--ink);
+    border-radius: 6px;
+    filter: sepia(0.15) saturate(1.05);
   }
-  .sticker-3 {
+  .pointer {
+    position: absolute;
+    width: 30px;
+    right: 18%;
     bottom: 14%;
-    left: -4%;
-    rotate: 5deg;
-    background: var(--teal);
-    color: var(--paper);
-    animation-delay: -3s;
+    animation: wander 7s ease-in-out infinite;
+    filter: drop-shadow(2px 2px 0 rgb(0 0 0 / 0.25));
   }
-  @keyframes bob {
-    50% {
-      translate: 0 -8px;
+  @keyframes wander {
+    0%,
+    100% {
+      translate: 0 0;
     }
+    30% {
+      translate: -90px -60px;
+    }
+    55% {
+      translate: -40px -130px;
+    }
+    80% {
+      translate: 20px -40px;
+    }
+  }
+  .window-status {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.35rem 0.8rem 0.3rem;
+    border-top: 3px solid var(--ink);
+    font-family: var(--font-retro);
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--ink-soft);
   }
   .badge {
     position: absolute;
-    right: -2%;
-    bottom: 0;
+    right: -26px;
+    bottom: -30px;
     display: grid;
     place-items: center;
     width: 112px;
@@ -781,16 +803,17 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
     .hero-visual {
       grid-row: 1;
       justify-self: start;
-      width: min(70vw, 270px);
-      margin-left: 0.5rem;
+      width: min(72vw, 280px);
+      margin: 0 0 1.5rem 0.25rem;
+    }
+    .badge {
+      right: -18px;
+      bottom: -22px;
     }
     .badge {
       width: 84px;
       font-size: 0.75rem;
       padding: 0.5rem;
-    }
-    .sticker {
-      font-size: 1.15rem;
     }
   }
 
@@ -1202,8 +1225,7 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
 
   @media (prefers-reduced-motion: reduce) {
     .cursor,
-    .sun,
-    .sticker,
+    .pointer,
     .marquee-track,
     .rotator-list,
     .hero-stripes {
