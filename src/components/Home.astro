@@ -45,9 +45,6 @@ const stack = [...new Set(skills.flatMap((g) => g.items))].filter(
 const roles = t('hero.roles');
 const year = new Date().getFullYear();
 
-const pixelF = ['######', '##....', '#####.', '##....', '##....', '##....']
-  .flatMap((row, y) => [...row].map((c, x) => (c === '#' ? { x, y } : null)))
-  .filter(Boolean) as { x: number; y: number }[];
 const skillColors = ['--mustard', '--orange', '--teal', '--red'];
 ---
 
@@ -58,8 +55,22 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
     <div class="container header-inner">
       <a class="brand" href={homePath[lang]}>
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 6 6" fill="currentColor" shape-rendering="crispEdges">
-            {pixelF.map((p) => <rect x={p.x + 0.06} y={p.y + 0.06} width="0.88" height="0.88" />)}
+          <svg width="28" height="28" viewBox="0 0 40 40">
+            <defs>
+              <clipPath id="logo-clip"><circle cx="20" cy="20" r="15"></circle></clipPath>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f0a830"></stop>
+                <stop offset=".55" stop-color="#e2632b"></stop>
+                <stop offset="1" stop-color="#c8402f"></stop>
+              </linearGradient>
+            </defs>
+            <g clip-path="url(#logo-clip)">
+              <rect width="40" height="40" fill="url(#logo-grad)"></rect>
+              <rect y="22" width="40" height="1.6" fill="#241c15"></rect>
+              <rect y="26" width="40" height="2" fill="#241c15"></rect>
+              <rect y="30.5" width="40" height="2.4" fill="#241c15"></rect>
+            </g>
+            <circle cx="20" cy="20" r="15" fill="none" stroke="#241c15" stroke-width="2"></circle>
           </svg>
         </span>
         <span class="brand-name">{profile.name}</span>
@@ -475,13 +486,21 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
     height: 38px;
     border-radius: 9px;
     border: var(--border);
-    background: var(--orange);
+    background: var(--paper);
     color: var(--ink);
     box-shadow: 2px 2px 0 var(--ink);
     transition: transform 0.25s;
   }
   .brand:hover .brand-mark {
     transform: rotate(-8deg);
+  }
+  .brand:hover .brand-mark svg {
+    animation: sun-bob 0.6s ease-in-out;
+  }
+  @keyframes sun-bob {
+    50% {
+      transform: translateY(-2px);
+    }
   }
   nav {
     margin-left: auto;
@@ -1210,13 +1229,12 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cursor,
-    .typed,
     .pointer,
-    .marquee-track,
-    .rotator-list,
     .hero-stripes {
-      animation: none !important;
+      animation: none;
+    }
+    .marquee-track {
+      animation-duration: 70s;
     }
   }
 </style>

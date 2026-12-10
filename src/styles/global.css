@@ -121,16 +121,12 @@ a {
   color: var(--ink);
 }
 
+/* Con «reducir movimiento» activado se quitan los desplazamientos grandes
+   (aparición al hacer scroll, puntero que se pasea), pero se mantienen los
+   detalles suaves: el cursor que parpadea y la cinta de tecnologías, más lenta. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }
 
