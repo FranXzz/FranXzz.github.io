@@ -1,0 +1,77 @@
+[
+  {
+    "id": "rotten-rails",
+    "title": "Rotten Rails",
+    "type": "game",
+    "status": "in-progress",
+    "featured": true,
+    "year": 2026,
+    "description": {
+      "es": "Plataformas de acción ambientado a bordo de un tren maldito a medianoche y en minas abandonadas de la frontera. Eres un pistolero solitario cuyo viaje se convierte en una lucha por sobrevivir cuando los pasajeros empiezan a pudrirse: dispara, esquiva y abre paso vagón a vagón hasta los túneles oscuros.",
+      "en": "An action platformer set aboard a cursed midnight train and through forgotten frontier mines. You play a lone gunslinger whose ride turns into a fight for survival when the passengers start to rot: shoot, dodge and push through carriage after carriage into the dark tunnels below."
+    },
+    "image": "https://img.itch.zone/aW1nLzMzNDg4MDgzLnBuZw==/original/ZU%2Bgcx.png",
+    "imageAlt": {
+      "es": "Portada de Rotten Rails: un vaquero pixel art frente a un tren",
+      "en": "Rotten Rails cover art: a pixel-art cowboy in front of a train"
+    },
+    "tech": [
+      "Unity",
+      "C#",
+      "Pixel art",
+      "WebGL"
+    ],
+    "links": {
+      "demo": "https://fraanxzz.itch.io/rotten-rails",
+      "video": "https://www.youtube.com/watch?v=F3Ya_9JOfNY"
+    }
+  },
+  {
+    "id": "desertion",
+    "title": "Desertion: Escape from Duty",
+    "type": "game",
+    "status": "completed",
+    "featured": true,
+    "description": {
+      "es": "Un endless runner en el que juegas como un soldado que huye de un helicóptero militar implacable. Recorre terrenos traicioneros, esquiva obstáculos mortales y lucha por sobrevivir en una carrera por la libertad a través de un mundo devastado por la guerra.",
+      "en": "An endless runner where you play as a soldier fleeing a relentless military helicopter. Navigate treacherous terrain, dodge deadly obstacles and fight to survive in a race for freedom through a war-torn world."
+    },
+    "image": "https://i.ibb.co/TBzg8syF/Desertion.webp",
+    "imageAlt": {
+      "es": "Captura de Desertion: Escape from Duty",
+      "en": "Screenshot of Desertion: Escape from Duty"
+    },
+    "tech": [
+      "Unity",
+      "C#"
+    ],
+    "links": {
+      "code": "https://github.com/FranXzz/Desertion-Escape-from-Duty",
+      "demo": "https://fraanxzz.itch.io/desertionescapefromduty"
+    }
+  },
+  {
+    "id": "gymwizz",
+    "title": "GymWizz",
+    "type": "app",
+    "status": "completed",
+    "featured": true,
+    "description": {
+      "es": "Aplicación de gestión de gimnasios que simplifica la administración de datos de clientes, finanzas y comunicación personalizada. Incluye registro de administradores, un panel de control con la información relevante y una interfaz cuidada y fácil de usar.",
+      "en": "A gym management application that simplifies handling client data, finances and personalised communication. It includes administrator sign-up, a dashboard with the key information and a polished, easy-to-use interface."
+    },
+    "image": "https://i.ibb.co/j9ZQrtZ3/407573433-2a57c753-1622-4c15-a61b-bc8bac77c968.webp",
+    "imageAlt": {
+      "es": "Panel de control de GymWizz",
+      "en": "GymWizz dashboard"
+    },
+    "tech": [
+      "Java",
+      "JavaFX",
+      "MySQL"
+    ],
+    "links": {
+      "code": "https://github.com/FranXzz/GymWizz"
+    }
+  }
+]

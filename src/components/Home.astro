@@ -1,0 +1,756 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import ProjectCard from './ProjectCard.astro';
+import { homePath, useTranslations, type Lang } from '../i18n/ui';
+import projectsOrder from '../data/projects.json';
+import { courses, education, experience, formatMonth, profile, skills, spokenLanguages } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+
+// El orden de src/data/projects.json es el orden en pantalla.
+const order = projectsOrder.map((p) => p.id);
+const projects = (await getCollection('projects'))
+  .map((p) => p.data)
+  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+
+const nav = [
+  { href: '#sobre-mi', label: t('nav.about') },
+  { href: '#proyectos', label: t('nav.projects') },
+  { href: '#experiencia', label: t('nav.experience') },
+  { href: '#habilidades', label: t('nav.skills') },
+];
+
+const socials = [
+  { href: profile.social.github, label: 'GitHub', icon: 'github' },
+  { href: profile.social.linkedin, label: 'LinkedIn', icon: 'linkedin' },
+  { href: profile.social.itch, label: 'itch.io', icon: 'gamepad' },
+] as const;
+
+const year = new Date().getFullYear();
+---
+
+<Base lang={lang} title={t('meta.title')} description={t('meta.description')}>
+  <a class="skip-link" href="#contenido">{t('skip')}</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href={homePath[lang]}>
+        <span class="brand-mark" aria-hidden="true">FM</span>
+        <span>{profile.name}</span>
+      </a>
+      <nav aria-label={t('nav.label')}>
+        <ul class="nav-list">
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="lang-switch" href={homePath[otherLang]} hreflang={otherLang} lang={otherLang}>
+          <span aria-hidden="true">{otherLang.toUpperCase()}</span>
+          <span class="visually-hidden">{t('lang.switchLabel')}</span>
+        </a>
+        <a class="btn btn-primary btn-sm" href="#contacto">{t('nav.contact')}</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="availability">
+            <span class="pulse" aria-hidden="true"></span>
+            {t('hero.available')}
+          </p>
+          <h1 id="hero-title">
+            <span class="greeting">{t('hero.greeting')}</span>
+            {profile.name}
+          </h1>
+          <p class="role">{t('hero.role')}</p>
+          <p class="tagline">{t('hero.tagline')}</p>
+          <p class="location">
+            <Icon name="pin" size={16} />
+            {t('hero.location')}
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#proyectos">
+              {t('hero.ctaProjects')}
+              <Icon name="arrow" size={18} />
+            </a>
+            <a class="btn" href="#contacto">{t('hero.ctaContact')}</a>
+            {
+              profile.cv && (
+                <a class="btn" href={profile.cv[lang]} download>
+                  <Icon name="download" size={18} />
+                  {t('contact.cv')}
+                </a>
+              )
+            }
+          </div>
+          <ul class="socials" role="list">
+            {
+              socials.map((s) => (
+                <li>
+                  <a class="icon-btn" href={s.href} target="_blank" rel="noopener noreferrer me">
+                    <Icon name={s.icon} />
+                    <span class="visually-hidden">
+                      {s.label} {t('projects.newTab')}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="hero-photo">
+          <img
+            src={profile.avatar}
+            alt={profile.name}
+            width="320"
+            height="320"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre mí -->
+    <section class="section" id="sobre-mi" aria-labelledby="about-title">
+      <div class="container about">
+        <div class="section-header">
+          <span class="eyebrow">01</span>
+          <h2 id="about-title" class="section-title">{t('about.title')}</h2>
+        </div>
+        <div class="about-body">
+          {t('about.body').map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section class="section" id="proyectos" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">02</span>
+          <h2 id="projects-title" class="section-title">{t('projects.title')}</h2>
+          <p class="section-intro">{t('projects.intro')}</p>
+        </div>
+        <ul class="projects-grid" role="list">
+          {featured.map((p, i) => <li><ProjectCard project={p} lang={lang} eager={i === 0} /></li>)}
+        </ul>
+        {
+          others.length > 0 && (
+            <>
+              <h3 class="subheading">{t('projects.other')}</h3>
+              <ul class="projects-grid" role="list">
+                {others.map((p) => (
+                  <li>
+                    <ProjectCard project={p} lang={lang} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- Experiencia y formación -->
+    <section class="section" id="experiencia" aria-labelledby="experience-title">
+      <div class="container two-col">
+        <div>
+          <div class="section-header">
+            <span class="eyebrow">03</span>
+            <h2 id="experience-title" class="section-title">{t('experience.title')}</h2>
+          </div>
+          <ol class="timeline">
+            {
+              [...experience].sort((a, b) => b.start.localeCompare(a.start)).map((job) => (
+                <li class="timeline-item">
+                  <p class="period">
+                    <time datetime={job.start}>{formatMonth(job.start, lang)}</time> –{' '}
+                    <time datetime={job.end}>{formatMonth(job.end, lang)}</time>
+                  </p>
+                  <h3>{job.role[lang]}</h3>
+                  <p class="org">
+                    {job.company}
+                    {job.location && ` · ${job.location[lang]}`}
+                  </p>
+                  <ul class="highlights">
+                    {job.highlights[lang].map((h) => <li>{h}</li>)}
+                  </ul>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <div>
+          <div class="section-header">
+            <span class="eyebrow">04</span>
+            <h2 class="section-title">{t('education.title')}</h2>
+          </div>
+          <ol class="timeline">
+            {
+              education.map((ed) => (
+                <li class="timeline-item">
+                  <p class="period">
+                    {ed.years}
+                    {ed.current && <span class="current">{t('education.current')}</span>}
+                  </p>
+                  <h3>{ed.title[lang]}</h3>
+                  <p class="org">
+                    {ed.school}
+                    {ed.place && ` · ${ed.place[lang]}`}
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+          <h3 class="subheading">{t('education.courses')}</h3>
+          <ul class="courses">
+            {
+              courses.map((c) => (
+                <li>
+                  <span class="course-title">{c.title[lang]}</span>
+                  <span class="course-meta">
+                    {c.provider ? `${c.provider} · ` : ''}
+                    {c.year}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section class="section" id="habilidades" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">05</span>
+          <h2 id="skills-title" class="section-title">{t('skills.title')}</h2>
+        </div>
+        <div class="skills-grid">
+          {
+            skills.map((group) => (
+              <div class="skill-group">
+                <h3>{group.category[lang]}</h3>
+                <ul class="tag-list">
+                  {group.items.map((item) => (
+                    <li class="tag">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+          <div class="skill-group">
+            <h3>{t('skills.languages')}</h3>
+            <dl class="languages">
+              {
+                spokenLanguages.map((l) => (
+                  <div>
+                    <dt>{l.name[lang]}</dt>
+                    <dd>{l.level[lang]}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section contact" id="contacto" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <span class="eyebrow">06</span>
+        <h2 id="contact-title" class="section-title">{t('contact.title')}</h2>
+        <p class="section-intro">{t('contact.body')}</p>
+        <div class="hero-ctas center">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            {t('contact.email')}
+          </a>
+          <a class="btn" href={profile.social.linkedin} target="_blank" rel="noopener noreferrer">
+            <Icon name="linkedin" size={18} />
+            LinkedIn
+            <span class="visually-hidden">{t('projects.newTab')}</span>
+          </a>
+          {
+            profile.cv && (
+              <a class="btn" href={profile.cv[lang]} download>
+                <Icon name="download" size={18} />
+                {t('contact.cv')}
+              </a>
+            )
+          }
+        </div>
+        <p class="email-plain"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© {year} {profile.name}. {t('footer.rights')}</p>
+      <a href="https://github.com/FranXzz/FranXzz.github.io" target="_blank" rel="noopener noreferrer">
+        {t('footer.source')}
+        <span class="visually-hidden">{t('projects.newTab')}</span>
+      </a>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  /* Cabecera */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--accent-strong);
+    color: var(--accent-contrast);
+    font-size: 0.8rem;
+  }
+  nav {
+    margin-left: auto;
+  }
+  .nav-list {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+  .nav-list a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .nav-list a:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .lang-switch {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    height: 36px;
+    padding-inline: 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .lang-switch:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  @media (max-width: 820px) {
+    nav {
+      display: none;
+    }
+    .header-actions {
+      margin-left: auto;
+    }
+  }
+  @media (max-width: 420px) {
+    .brand > span:last-child {
+      display: none;
+    }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding-block: clamp(4rem, 10vw, 7.5rem) clamp(3.5rem, 8vw, 6rem);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: -40% -10% auto auto;
+    width: 720px;
+    height: 720px;
+    background: radial-gradient(circle, var(--accent-soft), transparent 65%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 60%, transparent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 8px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  h1 {
+    font-size: clamp(2.5rem, 6.5vw, 4.25rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .greeting {
+    display: block;
+    font-size: 0.42em;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .role {
+    margin-top: 0.5rem;
+    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--accent), #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tagline {
+    margin-top: 1.25rem;
+    max-width: 52ch;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+  }
+  .location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .hero-ctas.center {
+    justify-content: center;
+  }
+  .socials {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+    list-style: none;
+  }
+  .hero-photo {
+    justify-self: center;
+    position: relative;
+  }
+  .hero-photo::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, var(--accent), #c084fc 60%, transparent);
+    opacity: 0.55;
+    filter: blur(24px);
+  }
+  .hero-photo img {
+    position: relative;
+    width: clamp(200px, 28vw, 320px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 28px;
+    border: 1px solid var(--border);
+  }
+  @media (max-width: 820px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .hero-photo {
+      grid-row: 1;
+      justify-self: start;
+    }
+    .hero-photo img {
+      width: 132px;
+      border-radius: 24px;
+    }
+  }
+
+  /* Sobre mí */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+  }
+  .about-body {
+    display: grid;
+    gap: 1rem;
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    max-width: 65ch;
+  }
+  @media (max-width: 820px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  /* Proyectos */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .projects-grid > li {
+    display: flex;
+  }
+  .projects-grid > li > :global(*) {
+    flex: 1;
+  }
+  .subheading {
+    margin: 3rem 0 1.25rem;
+    font-size: 1.25rem;
+  }
+
+  /* Experiencia */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+  }
+  @media (max-width: 900px) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 2px solid var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    padding: 0 0 2.25rem 1.75rem;
+  }
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0.45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .period {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--accent);
+  }
+  .current {
+    margin-left: 0.6rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .timeline-item h3 {
+    margin-top: 0.3rem;
+    font-size: 1.15rem;
+  }
+  .org {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    margin-top: 0.15rem;
+  }
+  .highlights {
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+    font-size: 0.9625rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .highlights li::marker {
+    color: var(--accent);
+  }
+
+  .courses {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .courses li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+  .course-title {
+    font-weight: 500;
+  }
+  .course-meta {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    align-self: center;
+  }
+
+  /* Habilidades */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1.25rem;
+  }
+  .skill-group {
+    padding: 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .skill-group h3 {
+    font-size: 1rem;
+    margin-bottom: 0.9rem;
+  }
+  .languages {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .languages div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9375rem;
+  }
+  .languages dt {
+    font-weight: 500;
+  }
+  .languages dd {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  /* Contacto */
+  .contact {
+    background: var(--bg-soft);
+  }
+  .contact-inner {
+    text-align: center;
+    max-width: 640px;
+  }
+  .contact-inner .section-intro {
+    margin-inline: auto;
+  }
+  .email-plain {
+    margin-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+  }
+
+  /* Pie */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-block: 2rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .footer-inner a {
+    color: var(--text-muted);
+  }
+  .footer-inner a:hover {
+    color: var(--text);
+  }
+</style>

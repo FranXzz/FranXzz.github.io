@@ -1,0 +1,161 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  lang: Lang;
+  /** La primera tarjeta carga su imagen sin lazy-loading. */
+  eager?: boolean;
+}
+
+const { project, lang, eager = false } = Astro.props;
+const t = useTranslations(lang);
+const { links } = project;
+
+const actions = [
+  links.demo && {
+    href: links.demo,
+    label: project.type === 'game' ? t('projects.demo') : t('projects.demoApp'),
+    icon: project.type === 'game' ? 'gamepad' : 'play',
+    primary: true,
+  },
+  links.website && { href: links.website, label: t('projects.website'), icon: 'globe', primary: !links.demo },
+  links.video && { href: links.video, label: t('projects.video'), icon: 'video', primary: false },
+  links.code && { href: links.code, label: t('projects.code'), icon: 'github', primary: false },
+].filter(Boolean) as { href: string; label: string; icon: 'gamepad' | 'play' | 'globe' | 'video' | 'github'; primary: boolean }[];
+
+const headingId = `project-${project.id}`;
+---
+
+<article class="project-card" aria-labelledby={headingId}>
+  <div class="media">
+    <img
+      src={project.image}
+      alt={project.imageAlt[lang]}
+      width="800"
+      height="450"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={eager ? 'high' : 'auto'}
+    />
+  </div>
+  <div class="body">
+    <p class="meta">
+      <span>{t(`projects.type.${project.type}`)}</span>
+      {project.year && <span aria-hidden="true">·</span>}
+      {project.year && <span>{project.year}</span>}
+      {
+        project.status === 'in-progress' && (
+          <span class="status">
+            <span class="dot" aria-hidden="true" />
+            {t('projects.inProgress')}
+          </span>
+        )
+      }
+    </p>
+    <h3 id={headingId}>{project.title}</h3>
+    <p class="description">{project.description[lang]}</p>
+    <ul class="tag-list" aria-label={t('projects.tech')}>
+      {project.tech.map((tech) => <li class="tag">{tech}</li>)}
+    </ul>
+    {
+      actions.length > 0 && (
+        <div class="actions">
+          {actions.map((a) => (
+            <a
+              class:list={['btn', 'btn-sm', { 'btn-primary': a.primary }]}
+              href={a.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name={a.icon} size={16} />
+              {a.label}
+              <span class="visually-hidden">
+                {project.title} {t('projects.newTab')}
+              </span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition:
+      border-color 0.2s,
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .project-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .media {
+    aspect-ratio: 16 / 9;
+    background: var(--bg-soft);
+    overflow: hidden;
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .project-card:hover .media img {
+    transform: scale(1.03);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.4rem;
+    flex: 1;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    color: var(--warning);
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  h3 {
+    font-size: 1.3rem;
+  }
+  .description {
+    color: var(--text-muted);
+    font-size: 0.975rem;
+    flex: 1;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+  }
+</style>
