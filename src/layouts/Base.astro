@@ -1,5 +1,8 @@
 ---
 import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/fraunces/soft.css';
+import '@fontsource-variable/fraunces/soft-italic.css';
+import '@fontsource/vt323';
 import '../styles/global.css';
 import { homePath, languages, type Lang } from '../i18n/ui';
 import { profile } from '../data/profile';
@@ -46,9 +49,8 @@ const personLd = {
     <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4ead5" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
