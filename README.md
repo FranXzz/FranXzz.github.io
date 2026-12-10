@@ -17,7 +17,7 @@ Portfolio personal de **Franco Milazzo**, desarrollador de software junior en Ca
 - **Contenido separado del diseño**: los proyectos viven en un único JSON validado con un esquema, y los datos personales, la experiencia y las habilidades en un módulo TypeScript. Los textos de la interfaz están centralizados por idioma.
 - **Bilingüe**: una sola plantilla genera `/` (español) y `/en/` (inglés), enlazadas con `hreflang`.
 - **Accesibilidad**: HTML semántico, enlace para saltar al contenido, foco visible, textos alternativos, contraste AA y respeto a `prefers-reduced-motion`. Sin JavaScript, todo el contenido sigue visible.
-- **Rendimiento**: sin fuentes externas ni librerías de UI, imágenes con carga diferida y tamaño reservado.
+- **Rendimiento**: tipografía Hanken Grotesk autoalojada (sin depender de Google Fonts), sin librerías de UI, imágenes con carga diferida y tamaño reservado.
 - **SEO**: metadatos por idioma, Open Graph, datos estructurados `Person` (JSON-LD), sitemap y `robots.txt`.
 - **Calidad**: `astro check` comprueba tipos y datos en cada build, y un workflow de CI compila cada pull request.
 
