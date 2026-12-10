@@ -39,11 +39,11 @@
       "en": "An endless runner where you play as a soldier fleeing a relentless military helicopter. Navigate treacherous terrain, dodge deadly obstacles and fight to survive in a race for freedom through a war-torn world.",
       "pt": "Um endless runner em que você joga como um soldado fugindo de um helicóptero militar implacável. Percorra terrenos traiçoeiros, desvie de obstáculos mortais e lute para sobreviver em uma corrida pela liberdade através de um mundo devastado pela guerra."
     },
-    "image": "https://i.ibb.co/TBzg8syF/Desertion.webp",
+    "image": "/projects/desertion.jpg",
     "imageAlt": {
-      "es": "Captura de Desertion: Escape from Duty",
-      "en": "Screenshot of Desertion: Escape from Duty",
-      "pt": "Captura de tela de Desertion: Escape from Duty"
+      "es": "Portada de Desertion: Escape from Duty: un soldado en una calle en ruinas con un helicóptero militar al fondo",
+      "en": "Desertion: Escape from Duty cover: a soldier in a ruined street with a military helicopter behind",
+      "pt": "Capa de Desertion: Escape from Duty: um soldado em uma rua em ruínas com um helicóptero militar ao fundo"
     },
     "tech": [
       "Unity",
