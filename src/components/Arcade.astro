@@ -7,6 +7,7 @@
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 import { pick, useTranslations, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
 
 interface Props {
   lang: Lang;
@@ -21,6 +22,7 @@ const games = [
 ];
 
 const projects = (await getCollection('projects')).map((p) => p.data);
+const readmeName = lang === 'en' ? 'ReadMe.txt' : lang === 'pt' ? 'LeiaMe.txt' : 'Léeme.txt';
 const list = games.map((g) => {
   const p = projects.find((x) => x.id === g.id)!;
   return { ...g, title: p.title, short: p.title.split(':')[0], image: p.image, alt: pick(p.imageAlt, lang), links: p.links };
@@ -60,9 +62,9 @@ const list = games.map((g) => {
                   ))
                 }
                 <li>
-                  <button class="os-icon" type="button" data-readme aria-label={`${t('arcade.open')} Léeme.txt`}>
+                  <button class="os-icon" type="button" data-readme aria-label={`${t('arcade.open')} ${readmeName}`}>
                     <span class="os-doc" aria-hidden="true">≡</span>
-                    <span>{lang === 'en' ? 'ReadMe.txt' : lang === 'pt' ? 'LeiaMe.txt' : 'Léeme.txt'}</span>
+                    <span>{readmeName}</span>
                   </button>
                 </li>
               </ul>
@@ -70,7 +72,7 @@ const list = games.map((g) => {
               <div class="os-win os-readme" data-readme-win>
                 <div class="os-title is-inactive">
                   <span class="os-sys" aria-hidden="true"></span>
-                  <span>{lang === 'en' ? 'ReadMe.txt' : lang === 'pt' ? 'LeiaMe.txt' : 'Léeme.txt'} - {t('arcade.notepad')}</span>
+                  <span>{readmeName} - {t('arcade.notepad')}</span>
                   <button class="os-btn" type="button" data-readme-close aria-label={t('arcade.close')}>✕</button>
                 </div>
                 <p class="os-text">
@@ -99,6 +101,60 @@ const list = games.map((g) => {
                     </div>
                   </div>
                 </div>
+              </div>
+
+              <div class="os-startmenu" data-startmenu hidden>
+                <p class="os-startmenu-side" aria-hidden="true">Ventanas <span>86</span></p>
+                <ul role="list">
+                  {
+                    list.map((g) => (
+                      <li>
+                        <button type="button" data-launch={g.id}>
+                          <img src={g.image} alt="" width="22" height="22" loading="lazy" decoding="async" />
+                          {g.title}
+                        </button>
+                      </li>
+                    ))
+                  }
+                  <li>
+                    <button type="button" data-launch="readme"><span class="os-mini-doc" aria-hidden="true">≡</span>{readmeName}</button>
+                  </li>
+                  <li class="os-sep" aria-hidden="true"></li>
+                  <li>
+                    <a href={profile.social.linkedin} target="_blank" rel="noopener noreferrer"><span class="os-li" aria-hidden="true">in</span>LinkedIn ↗</a>
+                  </li>
+                  <li>
+                    <a href={profile.social.github} target="_blank" rel="noopener noreferrer"><span class="os-gh" aria-hidden="true"><Icon name="github" size={14} /></span>GitHub ↗</a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="os-taskbar">
+                <button class="os-start" type="button" data-start aria-expanded="false"><svg class="os-sun" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="os-sun-clip"><circle cx="20" cy="20" r="16"></circle></clipPath></defs><g clip-path="url(#os-sun-clip)"><rect width="40" height="40" fill="#f0a830"></rect><rect y="14" width="40" height="5" fill="#e2632b"></rect><rect y="22" width="40" height="5" fill="#c8402f"></rect><rect y="30" width="40" height="6" fill="#2b7a78"></rect></g><circle cx="20" cy="20" r="16" fill="none" stroke="#000" stroke-width="2.5"></circle></svg>{t('arcade.start')}</button>
+                <span class="os-divider" aria-hidden="true"></span>
+                <ul class="os-quick" role="list" aria-label={t('arcade.programs')}>
+                  {
+                    list.map((g) => (
+                      <li>
+                        <button type="button" data-launch={g.id} title={g.title} aria-label={`${t('arcade.open')} ${g.title}`}>
+                          <img src={g.image} alt="" width="22" height="22" loading="lazy" decoding="async" />
+                        </button>
+                      </li>
+                    ))
+                  }
+                  <li>
+                    <button type="button" data-launch="readme" title={readmeName} aria-label={`${t('arcade.open')} ${readmeName}`}><span class="os-mini-doc" aria-hidden="true">≡</span></button>
+                  </li>
+                  <li>
+                    <a href={profile.social.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><span class="os-li" aria-hidden="true">in</span></a>
+                  </li>
+                  <li>
+                    <a href={profile.social.github} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><span class="os-gh" aria-hidden="true"><Icon name="github" size={14} /></span></a>
+                  </li>
+                </ul>
+                <span class="os-divider" aria-hidden="true"></span>
+                <span class="os-task" data-task hidden></span>
+                <span class="os-clock" data-clock aria-hidden="true">12:00</span>
               </div>
             </div>
             <div class="crt-glass" aria-hidden="true"></div>
@@ -183,9 +239,11 @@ const list = games.map((g) => {
     };
     new ResizeObserver(fit).observe(body);
 
+    const task = crt.querySelector('[data-task]');
     const closeGame = () => {
       body.querySelector('.os-stage')?.remove();
       win.hidden = true;
+      task.hidden = true;
     };
 
     const setPower = (on) => {
@@ -198,6 +256,7 @@ const list = games.map((g) => {
         bootTimer = window.setTimeout(() => (crt.dataset.state = 'on'), reduce ? 0 : 750);
       } else {
         closeGame();
+        crt.querySelector('[data-startmenu]').hidden = true;
         crt.dataset.state = 'off';
         os.hidden = true;
       }
@@ -209,6 +268,8 @@ const list = games.map((g) => {
       if (crt.dataset.state === 'off') setPower(true);
       closeGame();
       title.textContent = g.exe;
+      task.textContent = g.exe;
+      task.hidden = false;
       itch.href = g.itch;
       loading.hidden = false;
       // El juego de Unity mide 960×600 y no se adapta: se carga a su tamaño y se escala para que quepa.
@@ -253,6 +314,42 @@ const list = games.map((g) => {
     win.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !document.fullscreenElement) closeGame();
     });
+
+    // Barra de tareas: menú de inicio, accesos directos y reloj.
+    const start = crt.querySelector('[data-start]');
+    const menu = crt.querySelector('[data-startmenu]');
+    const setMenu = (open) => {
+      menu.hidden = !open;
+      start.setAttribute('aria-expanded', String(open));
+    };
+    start.addEventListener('click', () => setMenu(menu.hidden));
+    document.addEventListener('click', (e) => {
+      if (!menu.hidden && !menu.contains(e.target) && !start.contains(e.target)) setMenu(false);
+    });
+    crt.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setMenu(false);
+        start.focus();
+      }
+    });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    crt.querySelectorAll('[data-launch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setMenu(false);
+        const id = btn.dataset.launch;
+        if (id === 'readme') {
+          closeGame();
+          readme.hidden = false;
+        } else openGame(id);
+      });
+    });
+    const clock = crt.querySelector('[data-clock]');
+    const tick = () => {
+      const d = new Date();
+      clock.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    };
+    tick();
+    window.setInterval(tick, 20000);
 
     // Los botones "Jugar" de las tarjetas de proyectos abren el juego aquí (solo en escritorio).
     const desktop = window.matchMedia('(min-width: 900px) and (pointer: fine)');
@@ -548,7 +645,7 @@ const list = games.map((g) => {
   .os-brand {
     position: absolute;
     right: 4%;
-    bottom: 4%;
+    bottom: calc(2.1em + 4%);
     font-family: var(--font-display);
     font-weight: 800;
     font-size: clamp(1.1rem, 2.6vw, 1.6rem);
@@ -643,7 +740,7 @@ const list = games.map((g) => {
   }
 
   .os-game {
-    inset: 2%;
+    inset: 2% 2% calc(2.1em + 2%);
     display: flex;
     flex-direction: column;
     z-index: 3;
@@ -734,6 +831,206 @@ const list = games.map((g) => {
     to {
       width: 92%;
     }
+  }
+
+  /* ---------- Barra de tareas ---------- */
+  .os-taskbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    height: 2.1em;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0 0.6em 0 0.3em;
+    background: var(--os-grey);
+    border-top: 2px solid #fff;
+    box-shadow: inset 0 2px 0 #000;
+  }
+  .os-start,
+  .os-quick button,
+  .os-quick a,
+  .os-task,
+  .os-clock {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    height: 1.55em;
+    padding: 0 0.45em;
+    background: var(--os-grey);
+    border: 2px solid #000;
+    box-shadow:
+      inset -2px -2px 0 #777,
+      inset 2px 2px 0 #fff;
+    font: inherit;
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .os-start {
+    font-weight: 700;
+    padding-left: 0.3em;
+  }
+  .os-start[aria-expanded='true'],
+  .os-quick button:active,
+  .os-quick a:active,
+  .os-start:active,
+  .os-task {
+    box-shadow:
+      inset 2px 2px 0 #777,
+      inset -2px -2px 0 #fff;
+  }
+  .os-sun {
+    width: 1.25em;
+    height: 1.25em;
+  }
+  .os-divider {
+    width: 2px;
+    align-self: stretch;
+    margin: 0.3em 0.1em;
+    background: #777;
+    box-shadow: 1px 0 0 #fff;
+  }
+  .os-quick {
+    display: flex;
+    gap: 0.25em;
+    list-style: none;
+  }
+  .os-quick button,
+  .os-quick a {
+    width: 1.75em;
+    padding: 0;
+    justify-content: center;
+  }
+  .os-quick img,
+  .os-startmenu img {
+    width: 1.05em;
+    height: 1.05em;
+    object-fit: cover;
+    border: 1px solid #000;
+  }
+  .os-mini-doc {
+    display: grid;
+    place-items: center;
+    width: 1.05em;
+    height: 1.05em;
+    background: #fff;
+    border: 1px solid #000;
+    color: var(--os-blue);
+    line-height: 1;
+  }
+  .os-li,
+  .os-gh {
+    display: grid;
+    place-items: center;
+    width: 1.05em;
+    height: 1.05em;
+    border: 1px solid #000;
+    line-height: 1;
+  }
+  .os-li {
+    background: #0a66c2;
+    color: #fff;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 0.8em;
+    width: 1.3em;
+    height: 1.3em;
+  }
+  .os-gh {
+    background: #000;
+    color: #fff;
+  }
+  .os-gh :global(svg) {
+    width: 0.8em;
+    height: 0.8em;
+  }
+  .os-task {
+    flex: 0 1 11em;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: default;
+  }
+  .os-task[hidden],
+  .os-startmenu[hidden] {
+    display: none;
+  }
+  .os-clock {
+    margin-left: auto;
+    cursor: default;
+    box-shadow:
+      inset 2px 2px 0 #777,
+      inset -2px -2px 0 #fff;
+  }
+  .os-start:focus-visible,
+  .os-quick :is(button, a):focus-visible,
+  .os-startmenu :is(button, a):focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+  }
+
+  .os-startmenu {
+    position: absolute;
+    left: 0.3em;
+    bottom: 2.1em;
+    z-index: 6;
+    display: flex;
+    min-width: 13em;
+    background: var(--os-grey);
+    border: 2px solid #000;
+    box-shadow:
+      inset -2px -2px 0 #777,
+      inset 2px 2px 0 #fff,
+      3px 3px 0 rgba(0, 0, 0, 0.4);
+  }
+  .os-startmenu-side {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    background: var(--os-blue);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1em;
+    padding: 0.4em 0.2em;
+    margin: 3px 0 3px 3px;
+  }
+  .os-startmenu-side span {
+    color: var(--mustard);
+  }
+  .os-startmenu ul {
+    flex: 1;
+    list-style: none;
+    padding: 0.25em;
+  }
+  .os-startmenu button,
+  .os-startmenu a {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    width: 100%;
+    padding: 0.2em 0.5em;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: #000;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .os-startmenu button:hover,
+  .os-startmenu a:hover {
+    background: var(--os-blue);
+    color: #fff;
+  }
+  .os-sep {
+    height: 2px;
+    margin: 0.25em 0.3em;
+    background: #777;
+    box-shadow: 0 1px 0 #fff;
   }
 
   @media (prefers-reduced-motion: reduce) {
