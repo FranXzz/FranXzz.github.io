@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import ProjectCard from './ProjectCard.astro';
+import Arcade from './Arcade.astro';
 import projectsOrder from '../data/projects.json';
 import { homePath, languages, useTranslations, type Lang } from '../i18n/ui';
 import { courses, education, experience, formatMonth, profile, skills, spokenLanguages } from '../data/profile';
@@ -27,6 +28,7 @@ const jobs = [...experience].sort((a, b) => b.start.localeCompare(a.start));
 const nav = [
   { href: '#sobre-mi', label: t('nav.about') },
   { href: '#proyectos', label: t('nav.projects') },
+  { href: '#arcade', label: t('nav.arcade') },
   { href: '#experiencia', label: t('nav.experience') },
   { href: '#habilidades', label: t('nav.skills') },
 ];
@@ -265,12 +267,15 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
     </section>
     <span class="stripes" aria-hidden="true"></span>
 
+    <!-- Arcade: monitor de tubo con los juegos -->
+    <Arcade lang={lang} />
+
     <!-- Experiencia y formación -->
     <section class="section" id="experiencia" aria-labelledby="experience-title">
       <div class="container two-col">
         <div>
           <div class="section-header" data-reveal>
-            <span class="kicker">03 / {t('nav.experience')}</span>
+            <span class="kicker">04 / {t('nav.experience')}</span>
             <h2 id="experience-title" class="section-title">{t('experience.title')}</h2>
           </div>
           <ol class="timeline">
@@ -298,7 +303,7 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
         </div>
         <div>
           <div class="section-header" data-reveal>
-            <span class="kicker">04 / {t('education.title')}</span>
+            <span class="kicker">05 / {t('education.title')}</span>
             <h2 class="section-title">{t('education.title')}</h2>
           </div>
           <ol class="timeline">
@@ -340,7 +345,7 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
     <section class="section skills" id="habilidades" aria-labelledby="skills-title">
       <div class="container">
         <div class="section-header" data-reveal>
-          <span class="kicker">05 / {t('nav.skills')}</span>
+          <span class="kicker">06 / {t('nav.skills')}</span>
           <h2 id="skills-title" class="section-title">{t('skills.title')}</h2>
         </div>
         <div class="skills-grid">
@@ -377,7 +382,7 @@ const skillColors = ['--mustard', '--orange', '--teal', '--red'];
     <section class="contact band-dark" id="contacto" aria-labelledby="contact-title">
       <span class="stripes" aria-hidden="true"></span>
       <div class="container contact-inner">
-        <span class="kicker" data-reveal>06 / {t('nav.contact')}</span>
+        <span class="kicker" data-reveal>07 / {t('nav.contact')}</span>
         <h2 id="contact-title" class="contact-title" data-reveal>{t('contact.title')}</h2>
         <p class="contact-body" data-reveal>{t('contact.body')}</p>
         <div data-reveal>

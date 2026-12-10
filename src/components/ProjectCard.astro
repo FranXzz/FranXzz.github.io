@@ -20,11 +20,12 @@ const actions = [
     label: project.type === 'game' ? t('projects.demo') : t('projects.demoApp'),
     icon: project.type === 'game' ? 'gamepad' : 'play',
     primary: true,
+    arcade: project.type === 'game' && ['rotten-rails', 'desertion'].includes(project.id) ? project.id : undefined,
   },
   links.website && { href: links.website, label: t('projects.website'), icon: 'globe', primary: !links.demo },
   links.video && { href: links.video, label: t('projects.video'), icon: 'video', primary: false },
   links.code && { href: links.code, label: t('projects.code'), icon: 'github', primary: false },
-].filter(Boolean) as { href: string; label: string; icon: 'gamepad' | 'play' | 'globe' | 'video' | 'github'; primary: boolean }[];
+].filter(Boolean) as { href: string; label: string; icon: 'gamepad' | 'play' | 'globe' | 'video' | 'github'; primary: boolean; arcade?: string }[];
 
 const headingId = `project-${project.id}`;
 ---
@@ -67,6 +68,7 @@ const headingId = `project-${project.id}`;
             <a
               class:list={['btn', 'btn-sm', { 'btn-primary': a.primary }]}
               href={a.href}
+              data-arcade-game={a.arcade}
               target="_blank"
               rel="noopener noreferrer"
             >

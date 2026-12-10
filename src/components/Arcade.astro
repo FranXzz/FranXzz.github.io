@@ -1,0 +1,764 @@
+---
+/**
+ * Sección "Arcade": un monitor de tubo de 1990 con un escritorio retro (Ventanas 86)
+ * desde el que se juegan Rotten Rails y Desertion. Los juegos (Unity WebGL alojados en itch.io)
+ * solo se cargan al abrirlos. En móvil y tablet se muestran tarjetas con enlaces.
+ */
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { pick, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const games = [
+  { id: 'rotten-rails', exe: 'ROTTEN.EXE', embed: 'https://itch.io/embed-upload/21201176?color=141412' },
+  { id: 'desertion', exe: 'DESERTION.EXE', embed: 'https://itch.io/embed-upload/12705148?color=141412' },
+];
+
+const projects = (await getCollection('projects')).map((p) => p.data);
+const list = games.map((g) => {
+  const p = projects.find((x) => x.id === g.id)!;
+  return { ...g, title: p.title, short: p.title.split(':')[0], image: p.image, alt: pick(p.imageAlt, lang), links: p.links };
+});
+---
+
+<section class="section arcade" id="arcade" aria-labelledby="arcade-title">
+  <div class="container arcade-inner">
+    <div class="arcade-text" data-reveal>
+      <span class="kicker">03 / {t('nav.arcade')}</span>
+      <h2 id="arcade-title" class="section-title">{t('arcade.title')}</h2>
+      <p class="section-intro arcade-intro-desk">{t('arcade.intro')}</p>
+      <ul class="tag-list arcade-tags" aria-hidden="true">
+        <li class="tag">Unity</li>
+        <li class="tag">WebGL</li>
+        <li class="tag">itch.io</li>
+      </ul>
+      <p class="arcade-note arcade-intro-desk">» {t('arcade.note')}</p>
+      <p class="arcade-note arcade-mobile-only">{t('arcade.mobileHint')}</p>
+    </div>
+
+    <!-- Escritorio: monitor de tubo -->
+    <div class="crt" data-crt data-state="off" data-reveal style="--d: 1">
+      <div class="crt-box">
+        <div class="crt-bezel">
+          <div class="crt-screen" role="region" aria-label={t('arcade.screenLabel')}>
+            <div class="os" data-os hidden>
+              <ul class="os-icons" role="list">
+                {
+                  list.map((g) => (
+                    <li>
+                      <button class="os-icon" type="button" data-game={g.id} aria-label={`${t('arcade.open')} ${g.title}`}>
+                        <img src={g.image} alt="" width="68" height="68" loading="lazy" decoding="async" />
+                        <span>{g.short}</span>
+                      </button>
+                    </li>
+                  ))
+                }
+                <li>
+                  <button class="os-icon" type="button" data-readme aria-label={`${t('arcade.open')} Léeme.txt`}>
+                    <span class="os-doc" aria-hidden="true">≡</span>
+                    <span>{lang === 'en' ? 'ReadMe.txt' : lang === 'pt' ? 'LeiaMe.txt' : 'Léeme.txt'}</span>
+                  </button>
+                </li>
+              </ul>
+
+              <div class="os-win os-readme" data-readme-win>
+                <div class="os-title is-inactive">
+                  <span class="os-sys" aria-hidden="true"></span>
+                  <span>{lang === 'en' ? 'ReadMe.txt' : lang === 'pt' ? 'LeiaMe.txt' : 'Léeme.txt'} - {t('arcade.notepad')}</span>
+                  <button class="os-btn" type="button" data-readme-close aria-label={t('arcade.close')}>✕</button>
+                </div>
+                <p class="os-text">
+                  {t('arcade.readme1')}<br />{t('arcade.readme2')}<br />{t('arcade.readme3')}<span class="os-caret" aria-hidden="true"></span>
+                </p>
+              </div>
+
+              <p class="os-brand" aria-hidden="true">Ventanas <span>86</span></p>
+
+              <div class="os-win os-game" data-game-win hidden>
+                <div class="os-title">
+                  <span class="os-sys" aria-hidden="true"></span>
+                  <span data-game-title></span>
+                  <button class="os-btn" type="button" data-game-close aria-label={t('arcade.close')}>✕</button>
+                </div>
+                <div class="os-menu">
+                  <button type="button" data-fullscreen>{t('arcade.fullscreen')}</button>
+                  <a data-itch href="#" target="_blank" rel="noopener noreferrer">{t('arcade.openItch')} ↗</a>
+                </div>
+                <div class="os-game-body" data-game-body>
+                  <div class="os-dialog" data-loading>
+                    <div class="os-title"><span>{t('arcade.loading')}</span></div>
+                    <div class="os-dialog-body">
+                      {t('arcade.starting')}
+                      <div class="os-progress"><span></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="crt-glass" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="crt-chin">
+          <span class="crt-vents" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="crt-led" aria-hidden="true"></span>
+          <button
+            class="crt-power"
+            type="button"
+            data-power
+            aria-pressed="false"
+            aria-label={t('arcade.powerOn')}
+            data-label-on={t('arcade.powerOn')}
+            data-label-off={t('arcade.powerOff')}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="crt-neck" aria-hidden="true"></div>
+      <div class="crt-foot" aria-hidden="true"></div>
+      <div class="crt-callout" aria-hidden="true">
+        <svg class="crt-arrow" viewBox="0 0 60 70" width="54" height="70">
+          <path d="M18 66 C 14 40, 26 20, 44 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M26 4 L46 6 L44 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="crt-callout-text">{t('arcade.callout')}</span>
+      </div>
+    </div>
+
+    <!-- Móvil y tablet: tarjetas -->
+    <ul class="arcade-cards" role="list">
+      {
+        list.map((g) => (
+          <li class="arcade-card">
+            <img src={g.image} alt={g.alt} width="800" height="450" loading="lazy" decoding="async" />
+            <div class="arcade-card-body">
+              <h3>{g.title}</h3>
+              <div class="arcade-card-actions">
+                {g.links.video && (
+                  <a class="btn btn-sm btn-primary" href={g.links.video} target="_blank" rel="noopener noreferrer">
+                    <Icon name="video" size={16} />
+                    {t('arcade.trailer')}
+                  </a>
+                )}
+                {g.links.demo && (
+                  <a class:list={['btn', 'btn-sm', { 'btn-primary': !g.links.video }]} href={g.links.demo} target="_blank" rel="noopener noreferrer">
+                    <Icon name="gamepad" size={16} />
+                    {t('arcade.playItch')}
+                  </a>
+                )}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script define:vars={{ games: list.map((g) => ({ id: g.id, exe: g.exe, embed: g.embed, itch: g.links.demo })) }}>
+  const crt = document.querySelector('[data-crt]');
+  if (crt) {
+    const os = crt.querySelector('[data-os]');
+    const power = crt.querySelector('[data-power]');
+    const win = crt.querySelector('[data-game-win]');
+    const body = crt.querySelector('[data-game-body]');
+    const loading = crt.querySelector('[data-loading]');
+    const title = crt.querySelector('[data-game-title]');
+    const itch = crt.querySelector('[data-itch]');
+    const readme = crt.querySelector('[data-readme-win]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let bootTimer;
+
+    const closeGame = () => {
+      body.querySelector('iframe')?.remove();
+      win.hidden = true;
+    };
+
+    const setPower = (on) => {
+      window.clearTimeout(bootTimer);
+      power.setAttribute('aria-pressed', String(on));
+      power.setAttribute('aria-label', on ? power.dataset.labelOff : power.dataset.labelOn);
+      if (on) {
+        crt.dataset.state = 'booting';
+        os.hidden = false;
+        bootTimer = window.setTimeout(() => (crt.dataset.state = 'on'), reduce ? 0 : 750);
+      } else {
+        closeGame();
+        crt.dataset.state = 'off';
+        os.hidden = true;
+      }
+    };
+
+    const openGame = (id) => {
+      const g = games.find((x) => x.id === id);
+      if (!g) return;
+      if (crt.dataset.state === 'off') setPower(true);
+      closeGame();
+      title.textContent = g.exe;
+      itch.href = g.itch;
+      loading.hidden = false;
+      const f = document.createElement('iframe');
+      f.src = g.embed;
+      f.title = g.exe;
+      f.allow = 'autoplay; fullscreen; gamepad';
+      f.allowFullscreen = true;
+      f.addEventListener('load', () => window.setTimeout(() => (loading.hidden = true), 600));
+      body.append(f);
+      win.hidden = false;
+      f.focus();
+    };
+
+    power.addEventListener('click', () => setPower(crt.dataset.state === 'off'));
+
+    crt.querySelectorAll('[data-game]').forEach((btn) => {
+      // Doble clic con ratón; con teclado (Enter/Espacio) basta una pulsación.
+      btn.addEventListener('dblclick', () => openGame(btn.dataset.game));
+      btn.addEventListener('click', (e) => {
+        crt.querySelectorAll('.os-icon').forEach((b) => b.classList.toggle('is-selected', b === btn));
+        if (e.detail === 0) openGame(btn.dataset.game);
+      });
+    });
+
+    const readmeBtn = crt.querySelector('[data-readme]');
+    readmeBtn.addEventListener('dblclick', () => (readme.hidden = false));
+    readmeBtn.addEventListener('click', (e) => {
+      crt.querySelectorAll('.os-icon').forEach((b) => b.classList.toggle('is-selected', b === readmeBtn));
+      if (e.detail === 0) readme.hidden = false;
+    });
+    crt.querySelector('[data-readme-close]').addEventListener('click', () => (readme.hidden = true));
+    crt.querySelector('[data-game-close]').addEventListener('click', closeGame);
+    crt.querySelector('[data-fullscreen]').addEventListener('click', () => {
+      const f = body.querySelector('iframe');
+      (f ?? win).requestFullscreen?.();
+    });
+    win.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.fullscreenElement) closeGame();
+    });
+
+    // Los botones "Jugar" de las tarjetas de proyectos abren el juego aquí (solo en escritorio).
+    const desktop = window.matchMedia('(min-width: 900px) and (pointer: fine)');
+    document.querySelectorAll('[data-arcade-game]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        if (!desktop.matches) return;
+        e.preventDefault();
+        crt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        openGame(a.dataset.arcadeGame);
+      });
+    });
+  }
+</script>
+
+<style>
+  .arcade-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .arcade-tags {
+    margin-top: 1.2rem;
+  }
+  .arcade-note {
+    margin-top: 1.1rem;
+    font-family: var(--font-retro);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--ink-soft);
+  }
+  .arcade-mobile-only,
+  .arcade-cards {
+    display: none;
+  }
+
+  /* ---------- Monitor ---------- */
+  .crt {
+    --crt-beige: #d8cfbd;
+    --crt-beige-2: #c4baa5;
+    --os-blue: #1f3f7a;
+    --os-grey: #c3c3c3;
+    position: relative;
+    width: min(100%, 760px);
+    justify-self: center;
+    margin-bottom: 4rem;
+  }
+  .crt-box {
+    background: var(--crt-beige);
+    border: 3px solid var(--ink);
+    border-radius: 26px 26px 18px 18px;
+    padding: clamp(18px, 3.5%, 30px) clamp(18px, 4.5%, 36px) 0;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .crt-bezel {
+    background: var(--crt-beige-2);
+    border: 3px solid var(--ink);
+    border-radius: 28px;
+    padding: clamp(10px, 2%, 16px);
+  }
+  .crt-screen {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border: 4px solid var(--ink);
+    border-radius: 36px / 28px;
+    overflow: hidden;
+    background: #141412;
+    isolation: isolate;
+  }
+  .crt-glass {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.13), transparent 45%),
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 3px);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+  }
+  .crt[data-state='on'] .crt-glass,
+  .crt[data-state='booting'] .crt-glass {
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.08), transparent 45%),
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px);
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45);
+  }
+  /* Con un juego abierto, sin líneas encima para que se vea nítido */
+  .crt:has(.os-game:not([hidden])) .crt-glass {
+    background: none;
+  }
+
+  .crt-chin {
+    height: clamp(52px, 9vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 0 6px;
+  }
+  .crt-vents {
+    margin-right: auto;
+    display: flex;
+    gap: 6px;
+  }
+  .crt-vents i {
+    width: 34px;
+    height: 8px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: #b3a991;
+  }
+  .crt-led {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: #5b4a39;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  .crt:not([data-state='off']) .crt-led {
+    background: #7fdc7f;
+    box-shadow: 0 0 8px #7fdc7f;
+  }
+  .crt-power {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    border: 3px solid var(--ink);
+    background: #e8e1d2;
+    color: var(--ink);
+    box-shadow: inset -3px -3px 0 #a79d8a;
+    cursor: pointer;
+  }
+  .crt-power:hover {
+    background: #f4ead5;
+  }
+  .crt-power[aria-pressed='true'] {
+    box-shadow: inset 3px 3px 0 #a79d8a;
+  }
+  .crt-power:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+  }
+  .crt-neck {
+    width: 40%;
+    height: 24px;
+    margin: 0 auto;
+    background: var(--crt-beige-2);
+    border: 3px solid var(--ink);
+    border-top: none;
+  }
+  .crt-foot {
+    width: 58%;
+    height: 22px;
+    margin: 0 auto;
+    background: var(--crt-beige);
+    border: 3px solid var(--ink);
+    border-radius: 8px 8px 14px 14px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  /* "¡Enciéndeme!": debajo a la derecha, con flecha hacia el botón */
+  .crt-callout {
+    position: absolute;
+    right: 0;
+    top: calc(100% - 4.6rem);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    color: var(--ink);
+    pointer-events: none;
+    transform-origin: right top;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .crt-arrow {
+    margin-right: 64px;
+  }
+  .crt-callout-text {
+    order: 1;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+    line-height: 1.1;
+    white-space: nowrap;
+    background: var(--mustard);
+    border: 3px solid var(--ink);
+    border-radius: 10px;
+    padding: 0.25rem 0.8rem;
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(-4deg);
+    animation: callout-bob 1.6s ease-in-out infinite;
+  }
+  @keyframes callout-bob {
+    50% {
+      translate: 0 -4px;
+    }
+  }
+  .crt:not([data-state='off']) .crt-callout {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  /* Encendido: destello de tubo */
+  .crt[data-state='booting'] .os {
+    animation: crt-on 0.75s ease-out both;
+  }
+  @keyframes crt-on {
+    0% {
+      transform: scale(1, 0.004);
+      filter: brightness(6);
+    }
+    35% {
+      transform: scale(1, 0.004);
+      filter: brightness(6);
+    }
+    60% {
+      transform: scale(1, 1);
+      filter: brightness(2.2);
+    }
+    100% {
+      transform: none;
+      filter: none;
+    }
+  }
+
+  /* ---------- Ventanas 86 ---------- */
+  .os {
+    position: absolute;
+    inset: 0;
+    background: var(--teal);
+    font-family: var(--font-retro);
+    font-size: clamp(0.95rem, 1.9vw, 1.2rem);
+    line-height: 1.15;
+    color: #000;
+  }
+  .os[hidden] {
+    display: none;
+  }
+  .os-icons {
+    position: absolute;
+    left: 4%;
+    top: 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    list-style: none;
+    z-index: 1;
+  }
+  .os-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 7.2em;
+    padding: 2px;
+    background: none;
+    border: 0;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    text-align: center;
+  }
+  .os-icon img,
+  .os-doc {
+    width: clamp(44px, 8vw, 64px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 2px solid #000;
+    background: #fff;
+  }
+  .os-doc {
+    display: grid;
+    place-items: center;
+    width: clamp(36px, 6vw, 46px);
+    color: var(--os-blue);
+    font-size: 1.8em;
+  }
+  .os-icon span:last-child {
+    padding: 0 3px;
+  }
+  .os-icon.is-selected span:last-child,
+  .os-icon:focus-visible span:last-child {
+    background: var(--os-blue);
+    color: #fff;
+  }
+  .os-icon:focus-visible {
+    outline: 1px dotted #fff;
+  }
+  .os-brand {
+    position: absolute;
+    right: 4%;
+    bottom: 4%;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+    color: #fff;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .os-brand span {
+    color: var(--mustard);
+  }
+
+  .os-win {
+    position: absolute;
+    background: var(--os-grey);
+    border: 2px solid #000;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+  }
+  .os-win[hidden],
+  .os-dialog[hidden] {
+    display: none;
+  }
+  .os-title {
+    position: relative;
+    height: 1.55em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--os-blue);
+    color: #fff;
+    border-bottom: 2px solid #000;
+    padding: 0 2em;
+  }
+  .os-title.is-inactive {
+    background: #fff;
+    color: #000;
+  }
+  .os-sys {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1.55em;
+    background: var(--os-grey);
+    border-right: 2px solid #000;
+    display: grid;
+    place-items: center;
+  }
+  .os-sys::before {
+    content: '';
+    width: 55%;
+    height: 4px;
+    background: #fff;
+    border: 1px solid #000;
+  }
+  .os-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1.55em;
+    background: var(--os-grey);
+    border: 0;
+    border-left: 2px solid #000;
+    font: inherit;
+    font-size: 0.85em;
+    color: #000;
+    cursor: pointer;
+  }
+  .os-btn:hover {
+    background: #fff;
+  }
+  .os-readme {
+    left: 34%;
+    top: 8%;
+    width: 52%;
+  }
+  .os-text {
+    background: #fff;
+    padding: 0.5em 0.7em 1.6em;
+  }
+  .os-caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1em;
+    background: #000;
+    vertical-align: -0.15em;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .os-game {
+    inset: 2%;
+    display: flex;
+    flex-direction: column;
+    z-index: 3;
+  }
+  .os-menu {
+    display: flex;
+    gap: 1.2em;
+    padding: 1px 0.6em;
+    background: #fff;
+    border-bottom: 2px solid #000;
+  }
+  .os-menu button,
+  .os-menu a {
+    font: inherit;
+    color: #000;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .os-menu button::first-letter,
+  .os-menu a::first-letter {
+    text-decoration: underline;
+  }
+  .os-menu button:hover,
+  .os-menu a:hover {
+    background: var(--os-blue);
+    color: #fff;
+  }
+  .os-game-body {
+    position: relative;
+    flex: 1;
+    background: #141412;
+  }
+  .os-game-body :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .os-dialog {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    width: min(70%, 320px);
+    translate: -50% -50%;
+    background: var(--os-grey);
+    border: 2px solid #000;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+  }
+  .os-dialog-body {
+    padding: 0.6em 0.8em 0.8em;
+  }
+  .os-progress {
+    margin-top: 0.4em;
+    height: 1.1em;
+    border: 2px solid #000;
+    background: #fff;
+    padding: 2px;
+  }
+  .os-progress span {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, var(--os-blue) 0 12px, transparent 12px 15px);
+    animation: progress 3s steps(20) forwards;
+  }
+  @keyframes progress {
+    from {
+      width: 0;
+    }
+    to {
+      width: 92%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .crt-callout-text,
+    .os-caret,
+    .crt[data-state='booting'] .os {
+      animation: none;
+    }
+  }
+
+  /* ---------- Móvil y tablet ---------- */
+  @media (max-width: 899px), (pointer: coarse) {
+    .arcade-inner {
+      grid-template-columns: 1fr;
+    }
+    .crt,
+    .arcade-intro-desk {
+      display: none;
+    }
+    .arcade-mobile-only {
+      display: block;
+    }
+    .arcade-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      list-style: none;
+    }
+    .arcade-card {
+      border: var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: var(--shadow-hard);
+    }
+    .arcade-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-bottom: var(--border);
+    }
+    .arcade-card-body {
+      padding: 1rem 1.1rem 1.2rem;
+    }
+    .arcade-card h3 {
+      font-size: 1.25rem;
+    }
+    .arcade-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+  }
+</style>
