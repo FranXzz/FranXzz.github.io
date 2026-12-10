@@ -29,7 +29,7 @@ const actions = [
 const headingId = `project-${project.id}`;
 ---
 
-<article class="project-card" aria-labelledby={headingId}>
+<article class="project-card" aria-labelledby={headingId} data-spotlight>
   <div class="media">
     <img
       src={project.image}
@@ -85,6 +85,8 @@ const headingId = `project-${project.id}`;
 
 <style>
   .project-card {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     background: var(--surface);
@@ -96,10 +98,28 @@ const headingId = `project-${project.id}`;
       transform 0.2s,
       box-shadow 0.2s;
   }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover::before {
+    opacity: 1;
+  }
   .project-card:hover {
     border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-    transform: translateY(-3px);
-    box-shadow: var(--shadow);
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--accent) 55%, transparent);
   }
   .media {
     aspect-ratio: 16 / 9;
@@ -114,7 +134,18 @@ const headingId = `project-${project.id}`;
     transition: transform 0.4s;
   }
   .project-card:hover .media img {
-    transform: scale(1.03);
+    transform: scale(1.06);
+  }
+  .media {
+    position: relative;
+  }
+  .media::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 40%;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--surface) 70%, transparent));
+    pointer-events: none;
   }
   .body {
     display: flex;

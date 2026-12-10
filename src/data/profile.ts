@@ -7,8 +7,8 @@ export const profile = {
   name: 'Franco Milazzo',
   email: 'franquimilazzo@icloud.com',
   avatar: 'https://avatars.githubusercontent.com/u/165948545?v=4',
-  /** Pon la ruta de tu CV (p. ej. '/cv-franco-milazzo.pdf' dentro de public/) para mostrar el botón de descarga. */
-  cv: null as L | null,
+  /** CV descargable (archivo dentro de public/). */
+  cv: '/cv/Franco_Milazzo_CV.pdf',
   social: {
     github: 'https://github.com/FranXzz',
     linkedin: 'https://www.linkedin.com/in/francorubenmilazzo',
