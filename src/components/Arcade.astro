@@ -175,8 +175,16 @@ const list = games.map((g) => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let bootTimer;
 
+    const fit = () => {
+      const stage = body.querySelector('.os-stage');
+      if (!stage) return;
+      const scale = Math.min(body.clientWidth / 960, body.clientHeight / 600);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    };
+    new ResizeObserver(fit).observe(body);
+
     const closeGame = () => {
-      body.querySelector('iframe')?.remove();
+      body.querySelector('.os-stage')?.remove();
       win.hidden = true;
     };
 
@@ -203,13 +211,18 @@ const list = games.map((g) => {
       title.textContent = g.exe;
       itch.href = g.itch;
       loading.hidden = false;
+      // El juego de Unity mide 960×600 y no se adapta: se carga a su tamaño y se escala para que quepa.
+      const stage = document.createElement('div');
+      stage.className = 'os-stage';
       const f = document.createElement('iframe');
       f.src = g.embed;
       f.title = g.exe;
       f.allow = 'autoplay; fullscreen; gamepad';
       f.allowFullscreen = true;
       f.addEventListener('load', () => window.setTimeout(() => (loading.hidden = true), 600));
-      body.append(f);
+      stage.append(f);
+      body.append(stage);
+      fit();
       win.hidden = false;
       f.focus();
     };
@@ -666,11 +679,25 @@ const list = games.map((g) => {
     flex: 1;
     background: #141412;
   }
-  .os-game-body :global(iframe) {
+  .os-game-body {
+    overflow: hidden;
+  }
+  /* 962×664 = juego de 960×600 + marco y barra inferior del reproductor de itch.io, que quedan fuera */
+  .os-game-body :global(.os-stage) {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    left: 50%;
+    top: 50%;
+    width: 960px;
+    height: 600px;
+    overflow: hidden;
+    transform-origin: center;
+  }
+  .os-game-body :global(.os-stage iframe) {
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 962px;
+    height: 664px;
     border: 0;
   }
   .os-dialog {
