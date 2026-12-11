@@ -131,27 +131,6 @@ const list = games.map((g) => {
               <div class="os-taskbar">
                 <button class="os-start" type="button" data-start aria-expanded="false"><svg class="os-sun" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="os-sun-clip"><circle cx="20" cy="20" r="16"></circle></clipPath></defs><g clip-path="url(#os-sun-clip)"><rect width="40" height="40" fill="#f0a830"></rect><rect y="14" width="40" height="5" fill="#e2632b"></rect><rect y="22" width="40" height="5" fill="#c8402f"></rect><rect y="30" width="40" height="6" fill="#2b7a78"></rect></g><circle cx="20" cy="20" r="16" fill="none" stroke="#000" stroke-width="2.5"></circle></svg>{t('arcade.start')}</button>
                 <span class="os-divider" aria-hidden="true"></span>
-                <ul class="os-quick" role="list" aria-label={t('arcade.programs')}>
-                  {
-                    list.map((g) => (
-                      <li>
-                        <button type="button" data-launch={g.id} title={g.title} aria-label={`${t('arcade.open')} ${g.title}`}>
-                          <img src={g.image} alt="" width="22" height="22" loading="lazy" decoding="async" />
-                        </button>
-                      </li>
-                    ))
-                  }
-                  <li>
-                    <button type="button" data-launch="readme" title={readmeName} aria-label={`${t('arcade.open')} ${readmeName}`}><span class="os-mini-doc" aria-hidden="true">≡</span></button>
-                  </li>
-                  <li>
-                    <a href={profile.social.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><span class="os-li" aria-hidden="true">in</span></a>
-                  </li>
-                  <li>
-                    <a href={profile.social.github} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><span class="os-gh" aria-hidden="true"><Icon name="github" size={14} /></span></a>
-                  </li>
-                </ul>
-                <span class="os-divider" aria-hidden="true"></span>
                 <span class="os-task" data-task hidden></span>
                 <span class="os-clock" data-clock aria-hidden="true">12:00</span>
               </div>
