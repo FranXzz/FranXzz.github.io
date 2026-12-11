@@ -231,11 +231,11 @@ const list = games.map((g) => {
       power.setAttribute('aria-label', on ? power.dataset.labelOff : power.dataset.labelOn);
       // Como un tubo de verdad: al encender, una línea brillante que se abre; al apagar,
       // la imagen se aplasta en una línea, luego en un punto que se desvanece.
-      // Con "reducir movimiento" se usa una versión corta y sin parpadeos.
+      // Con "reducir movimiento" se hace igual pero sin parpadeos ni destellos fuertes.
       if (on) {
         crt.dataset.state = 'booting';
         os.hidden = false;
-        bootTimer = window.setTimeout(() => (crt.dataset.state = 'on'), reduce ? 450 : 1150);
+        bootTimer = window.setTimeout(() => (crt.dataset.state = 'on'), reduce ? 1000 : 1150);
       } else {
         crt.querySelector('[data-startmenu]').hidden = true;
         crt.dataset.state = 'shutting';
@@ -245,7 +245,7 @@ const list = games.map((g) => {
             crt.dataset.state = 'off';
             os.hidden = true;
           },
-          reduce ? 450 : 1100,
+          1100,
         );
       }
     };
@@ -646,11 +646,19 @@ const list = games.map((g) => {
       transform: scale(0.3);
     }
   }
-  /* Versión suave con "reducir movimiento": mismo gesto, más corto y sin parpadeos */
+  /* Versión suave con "reducir movimiento": el mismo efecto de tubo, sin parpadeos ni destellos fuertes */
   @keyframes crt-on-soft {
     0% {
-      transform: scale(1, 0.01);
+      transform: scale(0.02, 0.004);
       filter: brightness(2.5);
+    }
+    15% {
+      transform: scale(1, 0.004);
+      filter: brightness(2.5);
+    }
+    50% {
+      transform: scale(1, 1);
+      filter: brightness(1.3);
     }
     100% {
       transform: none;
@@ -660,14 +668,19 @@ const list = games.map((g) => {
   @keyframes crt-off-soft {
     0% {
       transform: none;
-      opacity: 1;
+      filter: none;
     }
-    60% {
-      transform: scale(1, 0.01);
+    45% {
+      transform: scale(1, 0.005);
+      filter: brightness(2);
+    }
+    80% {
+      transform: scale(0.004, 0.005);
+      filter: brightness(2.5);
       opacity: 1;
     }
     100% {
-      transform: scale(0, 0.01);
+      transform: scale(0, 0);
       opacity: 0;
     }
   }
@@ -1132,13 +1145,13 @@ const list = games.map((g) => {
       animation: none;
     }
     .crt[data-state='booting'] .os {
-      animation: crt-on-soft 0.45s ease-out both;
+      animation: crt-on-soft 1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
     }
     .crt[data-state='shutting'] .os {
-      animation: crt-off-soft 0.45s ease-in forwards;
+      animation: crt-off-soft 0.65s cubic-bezier(0.6, 0, 0.9, 0.4) forwards;
     }
     .crt-beam {
-      display: none;
+      filter: brightness(0.8);
     }
   }
 
