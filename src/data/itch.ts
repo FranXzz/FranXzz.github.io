@@ -12,7 +12,7 @@
  */
 export const itchUploads = {
   'rotten-rails': 21201176,
-  desertion: 21484552,
+  desertion: 21487775,
 } as const;
 
 export const itchEmbed = (uploadId: number) => `https://itch.io/embed-upload/${uploadId}?color=141412`;
