@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 import { pick, useTranslations, type Lang } from '../i18n/ui';
 import { profile } from '../data/profile';
+import { itchUploads, itchEmbed } from '../data/itch';
 
 interface Props {
   lang: Lang;
@@ -17,8 +18,8 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const games = [
-  { id: 'rotten-rails', exe: 'ROTTEN.EXE', embed: 'https://itch.io/embed-upload/21201176?color=141412' },
-  { id: 'desertion', exe: 'DESERTION.EXE', embed: 'https://itch.io/embed-upload/21484552?color=141412' },
+  { id: 'rotten-rails', exe: 'ROTTEN.EXE', embed: itchEmbed(itchUploads['rotten-rails']) },
+  { id: 'desertion', exe: 'DESERTION.EXE', embed: itchEmbed(itchUploads.desertion) },
 ];
 
 const projects = (await getCollection('projects')).map((p) => p.data);
